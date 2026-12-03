@@ -3,7 +3,7 @@ pipeline{
         label "dev"
     }
       tools {
-        go 'go-1.26.0'
+        go 'go-1.26.11'
         nodejs 'node-24'
     }
       environment {
