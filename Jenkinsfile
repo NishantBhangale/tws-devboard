@@ -65,10 +65,10 @@ pipeline{
         stage("ci-docker-scan"){
             steps{
                 dir('frontend'){
-                    docker run --rm -i hadolint/hadolint < Dockerfile > hadolint_report.txt
+                    sh "docker run --rm -i hadolint/hadolint < Dockerfile > hadolint_report.txt"
                 }
                 dir('backend'){
-                    docker run --rm -i hadolint/hadolint < Dockerfile > hadolint_report.txt
+                    sh "docker run --rm -i hadolint/hadolint < Dockerfile > hadolint_report.txt"
                 }
             }
         }
