@@ -57,7 +57,7 @@ pipeline{
                 dir('backend'){
                     sh '''
                         go install golang.org/x/vuln/cmd/govulncheck@latest
-                        $(go env GOPATH)/bin/govulncheck ./...\ >> go_report.json
+                        $(go env GOPATH)/bin/govulncheck -format json ./... > go_report.json
                         '''
                 }
             }
