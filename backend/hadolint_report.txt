@@ -1,0 +1,2 @@
+-:13 DL3059 [92minfo[0m: Multiple consecutive `RUN` instructions. Consider consolidation.
+-:21 DL3066 [92minfo[0m: Non-numeric user-id may not be resolvable by host system
