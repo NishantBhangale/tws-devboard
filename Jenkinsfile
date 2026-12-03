@@ -43,8 +43,9 @@ pipeline{
                     export PATH=$PATH:$(go env GOPATH)/bin
 
                     # Installs only if gitleaks is not already cached on the node
-                    command -v gitleaks >/dev/null 2>&1 || go install ://github.com
-
+                     if ! command -v gitleaks >/dev/null 2>&1; then
+                        go install ://github.com
+                     fi
                     # Scan the repository and git history
                     gitleaks detect --source . --verbose
                 '''
