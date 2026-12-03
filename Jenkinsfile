@@ -18,7 +18,7 @@ pipeline{
             git url: "https://github.com/NishantBhangale/tws-devboard.git", branch:"main"
         }
         }
-        stage("Verify Golang and Node Versions"){
+        stage("Verify Golang and NodeJS Versions"){
              steps {
                 sh 'go version'
                 sh 'node -v && npm -v'
