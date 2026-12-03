@@ -56,7 +56,6 @@ pipeline{
                 }
                 dir('backend'){
                     sh '''
-                        go version
                         go install golang.org/x/vuln/cmd/govulncheck@latest
                         $(go env GOPATH)/bin/govulncheck ./...\
                         '''
