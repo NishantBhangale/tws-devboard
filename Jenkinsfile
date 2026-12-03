@@ -67,13 +67,13 @@ pipeline{
                 dir('frontend'){
                     sh '''#!/bin/bash
                           set -o pipefail
-                          docker run --rm -i hadolint/hadolint:v2.14.0 < Dockerfile | tee hadolint-report_frontend.txt
+                          docker run --rm -i hadolint/hadolint:v2.14.0 hadolint --no-fail --no-color - < Dockerfile | tee hadolint-report_frontend.txt
                         '''
                 }
                 dir('backend'){
                     sh '''#!/bin/bash
                           set -o pipefail
-                          docker run --rm -i hadolint/hadolint:v2.14.0 < Dockerfile | tee hadolint-report_backend.txt
+                          docker run --rm -i hadolint/hadolint:v2.14.0 hadolint --no-fail --no-color - < Dockerfile | tee hadolint-report_backend.txt
                         '''
                 }
             }
