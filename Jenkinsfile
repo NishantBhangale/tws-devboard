@@ -36,7 +36,7 @@ pipeline{
                 }
             }
         }
-        stage('ci-Secret-Scanning') {
+        stage("ci-Secret-Scanning") {
             steps {
                 sh '''
                     export PATH="$(go env GOPATH)/bin:$PATH"
@@ -45,7 +45,25 @@ pipeline{
                     gitleaks git --redact --verbose .
                     '''
             }
-}
+        }
+        stage("ci-dependency-scan") {
+            steps{
+                dir('frontend'){
+                    sh '''
+                        npm audit >> npm_report.json
+                        cat npm_report.json
+                        '''
+
+                }
+                dir('backend'){
+                    sh '''
+                        go version
+                        go install golang.org/x/vuln/cmd/govulncheck@latest
+                        $(go env GOPATH)/bin/govulncheck ./...\
+                        '''
+                }
+            }
+        }
 
     }
 }
