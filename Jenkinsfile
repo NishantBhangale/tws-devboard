@@ -145,6 +145,9 @@ pipeline{
             }
         }
         stage("ci-docker-push"){
+            when {
+                expression { currentBuild.result == null || currentBuild.result == 'SUCCESS' }
+                }
             steps{
                 withCredentials([usernamePassword(credentialsId:"dockerHubCreds",
                 passwordVariable: "dockerHubPass", 
