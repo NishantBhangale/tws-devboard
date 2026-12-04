@@ -111,6 +111,7 @@ pipeline{
                           -Dsonar.projectName=devboard-frontend \
                           -Dsonar.sources=. \
                           -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/** \
+                          -Dsonar.qualitygate.wait=true \
                           | tee sonar-report_frontend.txt
                     """
                 }
@@ -125,6 +126,7 @@ pipeline{
                           -Dsonar.projectName=devboard-backend \
                           -Dsonar.sources=. \
                           -Dsonar.exclusions=**/vendor/** \
+                          -Dsonar.qualitygate.wait=true \
                           | tee sonar-report_backend.txt
                     """
                             }
