@@ -133,6 +133,16 @@ pipeline{
                         }
                     }
                 }
-            }        
+            }
+        stage("ci-code-tests"){
+            steps{
+                dir('frontend'){
+                    sh 'npm run test'
+                }
+                dir('backend'){
+                    sh 'go test'
+                }
+            }
+        }        
     }
 }
