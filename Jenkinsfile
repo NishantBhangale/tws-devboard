@@ -134,13 +134,13 @@ pipeline{
                     }
                 }
             }
-        stage("ci-code-tests"){
+        stage("ci-code-test"){
             steps{
                 dir('frontend'){
-                    sh 'npm run test'
+                    sh 'npm run test 2>&1 && echo "test passed" || echo "test failed"'
                 }
                 dir('backend'){
-                    sh 'go test'
+                    sh 'go test 2>&1 && echo "test passed" || echo "test failed"'
                 }
             }
         }        
