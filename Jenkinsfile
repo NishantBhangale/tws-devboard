@@ -69,7 +69,10 @@ pipeline{
                 usernameVariable: "dockerHubUser"
                 )]){
                 // single-quoted strings ('''...''') in Groovy do not interpolate variables like ${env.dockerHubUser} so use "" double quotes
-                sh "docker login -u ${env.dockerHubUser} -p ${env.dockerHubPass}"
+               sh '''
+                    echo "$dockerHubPass" | docker login -u "$dockerHubUser" --password-stdin
+                    echo "$dockerHubPass" | docker login dhi.io -u "$dockerHubUser" --password-stdin
+                  '''
                 dir('frontend'){
                     sh """#!/bin/bash
                           set -o pipefail
