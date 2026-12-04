@@ -99,12 +99,15 @@ pipeline{
             steps{
                 script {
             def scannerHome = tool 'Sonarqube-scan-8.5.0'
-            withSonarQubeEnv('SonarQube') {
+            withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
                 dir('frontend') {
                     sh """#!/bin/bash
                         set -o pipefail
                         ${scannerHome}/bin/sonar-scanner \
-                          -Dsonar.projectKey=devboard-frontend \
+                          -Dsonar.host.url=https://sonarcloud.io \
+                          -Dsonar.organization=nishantbhangale \
+                          -Dsonar.token=\$SONAR_TOKEN \
+                          -Dsonar.projectKey=nishantbhangale_devboard-frontend \
                           -Dsonar.projectName=devboard-frontend \
                           -Dsonar.sources=. \
                           -Dsonar.exclusions=**/node_modules/**,**/dist/**,**/build/** \
@@ -115,17 +118,19 @@ pipeline{
                     sh """#!/bin/bash
                         set -o pipefail
                         ${scannerHome}/bin/sonar-scanner \
+                          -Dsonar.host.url=https://sonarcloud.io \
+                          -Dsonar.organization=nishantbhangale \
+                          -Dsonar.token=\$SONAR_TOKEN \
                           -Dsonar.projectKey=devboard-backend \
                           -Dsonar.projectName=devboard-backend \
                           -Dsonar.sources=. \
                           -Dsonar.exclusions=**/vendor/** \
                           | tee sonar-report_backend.txt
                     """
+                            }
+                        }
+                    }
                 }
-            }
-        }
-
-            }
-        }        
+            }        
     }
 }
