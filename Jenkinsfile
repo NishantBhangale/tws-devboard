@@ -78,6 +78,8 @@ pipeline{
                           set -o pipefail
                           docker run --rm -i hadolint/hadolint:v2.14.0 hadolint --no-fail --no-color - < Dockerfile | tee hadolint-report_frontend.txt
                           docker build -t ${env.dockerHubUser}/devboard-frontend:latest .
+                          sleep 10
+                          trivy image --severity HIGH,CRITICAL --ignore-unfixed -f table -o trivy-report_frontend.txt "$dockerHubUser/devboard-frontend:latest"
                         """
                 }
                 dir('backend'){
@@ -85,6 +87,8 @@ pipeline{
                           set -o pipefail
                           docker run --rm -i hadolint/hadolint:v2.14.0 hadolint --no-fail --no-color - < Dockerfile | tee hadolint-report_backend.txt
                           docker build -t ${env.dockerHubUser}/devboard-backend:latest .
+                          sleep 10
+                          trivy image --severity HIGH,CRITICAL --ignore-unfixed -f table -o trivy-report_backend.txt "$dockerHubUser/devboard-backend:latest"
                         """
                 }
                 }
