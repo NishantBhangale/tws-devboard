@@ -143,6 +143,21 @@ pipeline{
                     sh 'go test 2>&1 && echo "test passed" || echo "test failed"'
                 }
             }
+        }
+        stage("ci-docker-push"){
+            steps{
+                withCredentials([usernamePassword(credentialsId:"dockerHubCreds",
+                passwordVariable: "dockerHubPass", 
+                usernameVariable: "dockerHubUser"
+                )]){
+                sh """ 
+                    docker login -u ${env.dockerHubUser} -p ${env.dockerHubPass}
+                    sleep 10
+                    docker push ${env.dockerHubUser}/devboard-frontend:latest
+                    docker push ${env.dockerHubUser}/devboard-backend:latest
+                   """
+                }
+            }
         }        
     }
 }
